@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FFmpeg License &amp; Source Code - Lj Video Downloader</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+         line-height: 1.65; max-width: 760px; margin: 0 auto; padding: 1.2em; }
+  h1 { font-size: 1.6em; margin-bottom: .2em; }
+  h2 { font-size: 1.15em; margin-top: 2em; margin-bottom: .4em; }
+  ul { padding-left: 1.4em; }
+  li { margin-bottom: .45em; }
+  code { font-size: .92em; word-break: break-all; }
+  .updated { color: #666; font-size: .9em; margin-top: 0; }
+  a { color: #1a5fb4; }
+</style>
+</head>
+<body>
+
+<h1>FFmpeg License &amp; Source Code</h1>
+<p class="updated">Last updated: December 9, 2026</p>
+
+<p>Lj Video Downloader uses FFmpeg 9.1 libraries (<code>libavutil</code>, <code>libavcodec</code>, <code>libavformat</code>), dynamically linked, for local stream-copy remuxing of downloaded videos. FFmpeg is licensed under the GNU Lesser General Public License version 2.1 or later (LGPL-2.1-or-later). The FFmpeg libraries in the app are unmodified upstream builds produced with the configuration documented below; no GPL components (such as x264) are enabled.</p>
+<p>Developer contact: <a href="mailto:leavjenn+m3u8downloader@gmail.com">leavjenn+m3u8downloader@gmail.com</a></p>
+
+<h2>License texts</h2>
+<ul>
+  <li><a href="ffmpeg/licenses/FFmpeg-LICENSE.md">FFmpeg license notice</a> (from the FFmpeg 9.1 source release)</li>
+  <li><a href="ffmpeg/licenses/COPYING.LGPLv2.1">GNU Lesser General Public License version 2.1</a></li>
+</ul>
+
+<h2>Corresponding source code</h2>
+<p>The exact FFmpeg source used to build the libraries in the app, together with the build configuration, is available on this page:</p>
+<ul>
+  <li><a href="https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz">ffmpeg-9.1.tar.xz</a> at ffmpeg.org (SHA-256: <code>1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433</code>) &mdash; unmodified upstream release tarball; the libraries are built from this exact file</li>
+  <li><a href="ffmpeg/build_android.sh">build_android.sh</a> &mdash; reproducible cross-compile script (NDK clang, Android API 26)</li>
+  <li><a href="ffmpeg/wrapper/ljffmpeg.c">ljffmpeg.c</a> &mdash; the app's own JNI mux wrapper source (LGPL-2.1-or-later as well)</li>
+</ul>
+
+<h2>Written offer</h2>
+<p>This page serves as the written offer of corresponding source for the FFmpeg libraries distributed with Lj Video Downloader. The files above will remain available at this location for at least three years after the release of the corresponding app version. If you cannot access them online, contact <a href="mailto:leavjenn+m3u8downloader@gmail.com">leavjenn+m3u8downloader@gmail.com</a> and the source will be provided for no more than the cost of performing the distribution.</p>
+
+<h2>Replacing the FFmpeg libraries</h2>
+<p>The libraries are separate shared objects (<code>libavutil.so</code>, <code>libavcodec.so</code>, <code>libavformat.so</code>), so they can be replaced with independently built equivalents for the same ABI and Android API level: rebuild with the script above, place the resulting <code>.so</code> files in the app's <code>jniLibs/&lt;abi&gt;/</code> directories, rebuild the app, and sign it with your own key.</p>
+
+</body>
+</html>
